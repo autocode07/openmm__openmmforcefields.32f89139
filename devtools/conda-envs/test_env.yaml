@@ -1,0 +1,37 @@
+name: test
+
+channels:
+  - conda-forge
+  - omnia
+  - omnia/label/rc
+  - openeye
+  - defaults
+
+dependencies:
+    # Base depends
+  - python
+  - pip
+
+    # Testing
+  - pytest
+  - pytest-cov
+  - codecov
+
+    # Requirements for converted force field installer
+  - openmm >=7.4.2
+
+    # Requirements for conversion tools
+  - pyyaml
+  - ambertools >=18.0 # contains sufficiently recent ParmEd
+  - lxml
+  - networkx
+
+    # JSON caching of residue templates
+  - tinydb
+
+    # openforcefield toolkit and force fields
+  - openforcefield >=0.6.0
+  - openforcefields >=1.0.0
+
+    # OpenEye toolkits are only used to speed up testing; they are not required for use
+  - openeye-toolkits
